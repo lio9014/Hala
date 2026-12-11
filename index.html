@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حلا بيتنا – كتالوج الطلبات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fbf4ef;--ink:#3d2320;--mut:#8f6e69;--card:#fffdfb;--line:#eedcd4;--acc:#b5445c;--accT:#fff;--tag:#f7e6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#1e1312;--ink:#f8ebe7;--mut:#c9a9a2;--card:#2b1b19;--line:#46302c;--acc:#ff8fa8;--accT:#2b0f17;--tag:#38231f}}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.7}
+main{max-width:520px;margin:0 auto;padding:16px 16px 150px}
+header{text-align:center;padding:10px 0 4px}
+.logo{font-size:2.6rem;line-height:1}
+h1{font-size:1.6rem;font-weight:800;margin:4px 0 0}
+.sub{margin:0;color:var(--mut);font-size:.92rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{flex:none;font:inherit;padding:6px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.em{font-size:2.4rem;width:58px;text-align:center;background:var(--tag);border-radius:12px;align-self:flex-start;padding:6px 0}
+.info{flex:1}
+.nm{font-weight:800}
+.ds{color:var(--mut);font-size:.88rem;margin:2px 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.pr{font-weight:600;color:var(--acc)}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl button{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer}
+.ctl span{min-width:18px;text-align:center;font-weight:600}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:14px;display:grid;gap:8px}
+.form label{font-size:.88rem;color:var(--mut)}
+.form input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.bar{position:fixed;inset:auto 0 0 0;padding:12px 16px;background:var(--card);border-top:1px solid var(--line)}
+.bar .in{max-width:520px;margin:0 auto}
+.tot{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.go{display:block;width:100%;text-align:center;padding:13px;border-radius:999px;background:var(--acc);color:var(--accT);font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.go.off{opacity:.45;pointer-events:none}
+.note{color:var(--mut);font-size:.8rem;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+ <header><div class="logo">🍰</div><h1>حلا بيتنا</h1><p class="sub">حلويات منزلية بطعم البيت 🌸</p></header>
+ <div class="chips" id="chips"></div>
+ <div id="list"></div>
+ <div class="form">
+  <label for="nm">اسمك</label><input id="nm" autocomplete="name">
+  <label for="dt">يوم ووقت الاستلام أو التوصيل</label><input id="dt" placeholder="مثال: الخميس العصر">
+ </div>
+ <p class="note">الأسعار تجريبية في هذا النموذج.</p>
+</main>
+<div class="bar"><div class="in">
+ <div class="tot"><span>المجموع</span><span id="tot">0</span></div>
+ <a class="go off" id="wa" target="_blank" rel="noopener">أرسل طلبك عبر واتساب</a>
+</div></div>
+<script>
+var SHOP='حلا بيتنا',WA='',CUR='ر.س';
+var P=[
+['كيك','🍰','كيكة اللوتس','طبقات كيك طري مع كريمة اللوتس وبسكويت مقرمش فوقها. تكفي 6 أشخاص. الحجز قبل يوم.',95],
+['كيك','🍓','تشيز كيك فراولة','قاعدة بسكويت مقرمشة وتشيز كيك ناعم مع صوص الفراولة الطازج. تكفي 8 أشخاص.',110],
+['كب كيك','🧁','كب كيك فانيلا (6 حبات)','كب كيك خفيف وهش مع كريمة ناعمة وتزيين حسب طلبك. مناسب للمناسبات والهدايا.',60],
+['بوكسات','🍫','بوكس شوكولاتة مشكّلة','تشكيلة شوكولاتة محشية بالبندق والكراميل في علبة هدية أنيقة.',85],
+['بوكسات','🍪','بوكس كوكيز محشي','كوكيز طري محشي بالشوكولاتة، 12 حبة بتغليف هدية للتخرج والعيد.',70]
+];
+var C=P.map(function(){return 0}),cat='الكل';
+var cats=['الكل'];P.forEach(function(p){if(cats.indexOf(p[0])<0)cats.push(p[0])});
+var Q=function(x){return document.getElementById(x)};
+function chips(){Q('chips').innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join('')}
+Q('chips').addEventListener('click',function(e){var c=e.target.getAttribute('data-c');if(c){cat=c;chips();draw()}});
+function draw(){
+ Q('list').innerHTML=P.map(function(p,i){
+  if(cat!=='الكل'&&p[0]!==cat)return '';
+  return '<div class="item"><div class="em">'+p[1]+'</div><div class="info"><div class="nm">'+p[2]+'</div><div class="ds">'+p[3]+'</div><div class="row"><span class="pr">'+p[4]+' '+CUR+'</span><div class="ctl"><button onclick="ch('+i+',-1)">−</button><span>'+C[i]+'</span><button onclick="ch('+i+',1)">+</button></div></div></div></div>'}).join('');
+ var t=0,l=[];
+ P.forEach(function(p,i){if(C[i]){t+=C[i]*p[4];l.push('• '+p[2]+' × '+C[i])}});
+ Q('tot').textContent=t+' '+CUR;
+ var a=Q('wa');
+ if(t>0){
+  var n=Q('nm').value.trim(),d=Q('dt').value.trim();
+  var m='طلب جديد من '+SHOP+':\n'+l.join('\n')+'\nالمجموع: '+t+' '+CUR+(n?'\nالاسم: '+n:'')+(d?'\nالاستلام: '+d:'');
+  a.classList.remove('off');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+ else{a.classList.add('off');a.removeAttribute('href')}
+}
+function ch(i,d){C[i]=Math.max(0,C[i]+d);draw()}
+Q('nm').addEventListener('input',draw);Q('dt').addEventListener('input',draw);
+chips();draw();
+</script>
+</body>
+  </html>
